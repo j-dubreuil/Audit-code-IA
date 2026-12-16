@@ -17,10 +17,11 @@ Les règles couvrent notamment Python, JavaScript, TypeScript, React, Java, Kotl
 
 | Livrable | Quand |
 | --- | --- |
-| Résumé dans la conversation, avec une note sur 10 | Toujours, en version courte pour un extrait |
+| Résumé dans la conversation, avec une note sur 10 | Application, dépôt ou fichiers joints |
+| Réponse courte avec le code commenté, sans note | Extrait collé |
 | Rapport complet `audit-NOM-AAAA-MM-JJ.md` | Application, dépôt ou fichiers joints |
-| Fichiers commentés | Application, dépôt ou fichiers joints |
-| Fichier `.patch` des commentaires | Dépôt |
+| Fichiers commentés | Application, dépôt ou fichiers joints, si des commentaires sont utiles |
+| Fichier `.patch` des commentaires | Dépôt, si des commentaires sont utiles |
 
 ## Installation
 
@@ -65,10 +66,15 @@ L'agent a pour consigne de :
 
 ## Limites
 
+- Les fichiers commentés conservent les secrets déjà présents dans l'original. L'agent a pour consigne de le signaler : vérifiez-les avant de les partager.
 - L'audit est réalisé par une IA : il peut contenir des erreurs ou des oublis et ne remplace ni une relecture humaine ni un audit de sécurité.
 - La note est une appréciation, pas une mesure.
 - Sur un gros dépôt, l'audit peut être partiel. Le rapport indique ce qui n'a pas été lu.
 - Un dépôt privé nécessite d'autoriser l'accès GitHub dans Claude ou de joindre une archive ZIP.
+
+## Versions
+
+Le numéro de version figure en tête de `audit-qualite-code/SKILL.md`. Les changements sont décrits dans [CHANGELOG.md](CHANGELOG.md). Une skill déjà installée ne se met pas à jour automatiquement : réinstallez-la après chaque nouvelle version.
 
 ## Licence
 
